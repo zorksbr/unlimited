@@ -77,12 +77,21 @@
         ];
 
         let atual = 0;
+        
+        function preloadImagem(caminho) {
+		    const img = new Image();
+			img.src = caminho;
+}
 
         function atualizar(){
             document.getElementById("pagina").src = paginas[atual];
             document.getElementById("contador").innerText = (atual + 1) + " / " + paginas.length;
+        
+        if (atual < paginas.length - 1){
+	        preloadImagem(paginas[atual + 1]);
         }
-
+}
+        
         function proxima(){
             if(atual < paginas.length - 1){
                 atual++;
@@ -95,6 +104,8 @@
                 atualizar();
             }
         }
+        atualizar();
+        
     </script>
 </body>
 </html>
